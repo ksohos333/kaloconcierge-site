@@ -37,6 +37,28 @@
       written offer.</p>
     </section>
 
+    <section id="portal">
+      <h2>Pay now &mdash; choose the amount</h2>
+      <p>Pick the amount we agreed. The QR code updates instantly &mdash; scan it
+      with your banking app to open a SEPA transfer with the beneficiary, IBAN
+      and amount already filled in. No app with QR support? The same details are
+      below the code &mdash; copy the IBAN and transfer manually.</p>
+
+      <div class="amtrow" role="group" aria-label="Amount">
+        <button type="button" class="amtbtn on" data-amount="75">Deposit &euro;75</button>
+        <button type="button" class="amtbtn" data-amount="150">In full &euro;150</button>
+        <label class="customamt">Other&nbsp;&euro;<input type="number" id="amt-custom" min="1" step="0.01" inputmode="decimal" placeholder="40"></label>
+      </div>
+
+      <label class="reflabel" for="payref">Reference shown on the transfer &mdash; so I can match it to you:
+        <input type="text" id="payref" maxlength="35" value="KC" placeholder="e.g. your business name">
+      </label>
+
+      <div class="qrbox" id="qr-target" data-note="Scan with your banking app &mdash; Eurobank &middot; SOHOS KONSTANTINOS &middot; {amt}">
+        <p class="qrnote" id="qr-note">Scan with your banking app &mdash; Eurobank &middot; SOHOS KONSTANTINOS &middot; &euro;75.00</p>
+      </div>
+    </section>
+
     <!-- Card section — hidden until a Stripe account and Payment Link exist.
     <section>
       <h2>Card &mdash; Apple Pay &mdash; Google Pay &mdash; Revolut Pay</h2>
@@ -104,6 +126,64 @@
       <a href="/">kaloconcierge.com</a>
     </p>
   </main>
+
+  <script src="/js/qrcode.js"></script>
+  <script>
+    (function () {
+      var IBAN = 'GR9102606080000510201062628';
+      var BIC = 'ERBKGRAA';
+      var NAME = 'SOHOS KONSTANTINOS';
+      var amount = 75;
+
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+
+      function epc(amt, ref) {
+        var a = (amt && amt > 0) ? 'EUR' + amt.toFixed(2) : '';
+        var r = (ref || '').slice(0, 35);
+        return ['BCD', '002', '1', 'SCT', BIC, NAME, IBAN, a, '', '', r].join('\n');
+      }
+
+      function fmt(amt) {
+        return (amt && amt > 0) ? '\u20AC' + amt.toFixed(2) : '\u2014';
+      }
+
+      function render() {
+        var ref = document.getElementById('payref').value;
+        var target = document.getElementById('qr-target');
+        var note = document.getElementById('qr-note');
+        var old = target.querySelector('svg');
+        if (old) old.remove();
+        var qr = qrcode(0, 'M');
+        qr.addData(epc(amount, ref));
+        qr.make();
+        target.insertAdjacentHTML('afterbegin', qr.createSvgTag(4, 4));
+        note.textContent = (target.dataset.note || '').replace('{amt}', fmt(amount));
+      }
+
+      var btns = document.querySelectorAll('.amtbtn');
+      var custom = document.getElementById('amt-custom');
+      function select(btn) {
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i] === btn);
+        custom.value = '';
+        amount = parseFloat(btn.dataset.amount);
+        render();
+      }
+      for (var i = 0; i < btns.length; i++) (function (btn) {
+        btn.addEventListener('click', function () { select(btn); });
+      })(btns[i]);
+
+      custom.addEventListener('input', function () {
+        var v = parseFloat(custom.value);
+        if (v > 0) {
+          amount = v;
+          for (var j = 0; j < btns.length; j++) btns[j].classList.remove('on');
+          render();
+        }
+      });
+      document.getElementById('payref').addEventListener('input', render);
+      render();
+    })();
+  </script>
 
   <script>
     document.addEventListener('click', function (e) {

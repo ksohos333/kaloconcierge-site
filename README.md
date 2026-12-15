@@ -26,11 +26,14 @@ English and Greek are separate documents with reciprocal `hreflang` links and
 canonical URLs, so each language has a single addressable version for search
 engines.
 
-The payment pages take **bank transfer** (Eurobank) — live, with real details.
-Card / PayPal / Ko-fi sections are commented out in the HTML until those
-accounts exist; see [PAYMENT-SETUP.md](PAYMENT-SETUP.md). No payment data ever
-passes through this site; the only script on those pages is a self-hosted,
-copy-to-clipboard helper for the IBAN.
+The payment pages are a **bank-transfer portal** (Eurobank): the visitor picks
+the amount and a reference, and the page renders a SEPA EPC QR code they can
+scan with their banking app — generated locally in the browser by a
+self-hosted, MIT-licensed copy of `js/qrcode.js` (no CDN, no tracking). Card /
+PayPal / Ko-fi sections are commented out in the HTML until those accounts
+exist; see [PAYMENT-SETUP.md](PAYMENT-SETUP.md). No payment data ever passes
+through this site; the only scripts on those pages are self-hosted: the QR
+generator and a copy-to-clipboard helper.
 
 ## Deploying
 

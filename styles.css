@@ -203,3 +203,90 @@ a {
   font-size: 0.9rem;
   color: #6b7280;
 }
+
+/* Payment portal — amount picker and SEPA QR */
+
+.amtrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+
+.amtbtn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #2563eb;
+  background: #ffffff;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.amtbtn:hover,
+.amtbtn:focus-visible {
+  background: #eff6ff;
+}
+
+.amtbtn.on {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.customamt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.customamt input {
+  width: 6.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+}
+
+.reflabel {
+  display: block;
+  font-size: 0.95rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.reflabel input {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+}
+
+.qrbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin: 0.75rem 0;
+}
+
+.qrbox svg {
+  width: 220px;
+  height: 220px;
+}
+
+.qrnote {
+  font-size: 0.85rem;
+  color: #6b7280;
+  text-align: center;
+  margin: 0;
+}

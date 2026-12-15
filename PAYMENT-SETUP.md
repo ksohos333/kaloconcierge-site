@@ -1,10 +1,17 @@
 # Payment portal — setup guide
 
-**Current state (2026-12-15):** the bank-transfer method is **LIVE** with real
-Eurobank details (`SOHOS KONSTANTINOS`, IBAN `GR9102606080000510201062628`,
-BIC `ERBKGRAA`). The Stripe, PayPal and Ko-fi sections are commented out in
-both `payment.html` and `payment-gr.html` — re-enable them by uncommenting
-those sections and filling the placeholders below.
+**Current state (2026-12-15):** the payment portal is **LIVE** as a bank-transfer
+portal. Both payment pages (EN/GR) now have an interactive section: pick the
+amount (€75 deposit / €150 full / custom), optionally set a reference, and the
+page renders a **SEPA EPC QR code** (`BCD/SCT`, Eurobank) that banking apps can
+scan to open a pre-filled transfer — plus the static details block with a
+copy-IBAN button. The QR is generated entirely in the visitor's browser by a
+self-hosted copy of `js/qrcode.js` (qrcode-generator 1.4.4, Kazuhiko Arase, MIT
+license — no CDN, no network calls, no tracking).
+
+The Stripe, PayPal and Ko-fi sections are commented out in both
+`payment.html` and `payment-gr.html` — re-enable them by uncommenting those
+sections and filling the placeholders below.
 
 `payment.html` and `payment-gr.html` carry placeholders inside the commented
 sections. Check what's left at any time:
