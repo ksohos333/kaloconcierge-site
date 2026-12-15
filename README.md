@@ -17,12 +17,20 @@ how to get in touch.
 ```text
 index.html      # English
 index-gr.html   # Ελληνικά
+payment.html    # English payment portal
+payment-gr.html # Ελληνικά payment portal
 styles.css      # shared stylesheet
 ```
 
 English and Greek are separate documents with reciprocal `hreflang` links and
 canonical URLs, so each language has a single addressable version for search
 engines.
+
+The payment pages take **bank transfer** (Eurobank) — live, with real details.
+Card / PayPal / Ko-fi sections are commented out in the HTML until those
+accounts exist; see [PAYMENT-SETUP.md](PAYMENT-SETUP.md). No payment data ever
+passes through this site; the only script on those pages is a self-hosted,
+copy-to-clipboard helper for the IBAN.
 
 ## Deploying
 

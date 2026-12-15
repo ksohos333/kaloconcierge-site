@@ -1,0 +1,85 @@
+# Payment portal — setup guide
+
+**Current state (2026-12-15):** the bank-transfer method is **LIVE** with real
+Eurobank details (`SOHOS KONSTANTINOS`, IBAN `GR9102606080000510201062628`,
+BIC `ERBKGRAA`). The Stripe, PayPal and Ko-fi sections are commented out in
+both `payment.html` and `payment-gr.html` — re-enable them by uncommenting
+those sections and filling the placeholders below.
+
+`payment.html` and `payment-gr.html` carry placeholders inside the commented
+sections. Check what's left at any time:
+
+```bash
+grep -n "REPLACE_" *.html
+```
+
+## Placeholders (only needed when re-enabling card / PayPal / Ko-fi)
+
+| Placeholder | Replace with |
+|---|---|
+| `REPLACE_STRIPE_PAYMENT_LINK` | Stripe Payment Link URL (`buy.stripe.com/...`) |
+| `REPLACE_PAYPALME` | your PayPal.me username |
+| `REPLACE_KOFI` | your ko-fi.com username |
+
+## 1. Stripe (card, Apple Pay, Google Pay, Revolut Pay)
+
+1. Create an account at dashboard.stripe.com (Greece is supported). Activation
+   needs ID verification and a payout bank account — check at activation which
+   account details Stripe accepts.
+2. Dashboard → **Payment Links** → **New**.
+3. Pricing model: **Customers choose what to pay** — verified in Stripe's docs
+   (docs.stripe.com/payment-links/create): supported for one-time payments, not
+   recurring. This fits the deposit / balance model.
+4. Copy the `buy.stripe.com/...` URL into both payment pages.
+5. For the Care plan (€40/month), create a **separate** Payment Link with a
+   fixed recurring price and share it in offers — only add it to this page if
+   you want self-serve sign-up.
+6. Fees: check the current EU pricing at stripe.com/pricing before deciding.
+
+## 2. PayPal
+
+1. Claim your PayPal.me link at paypal.me (a business account is recommended
+   for receiving commercial payments).
+2. Replace `REPLACE_PAYPALME` in both files.
+3. Fees for commercial payments are a percentage plus a fixed amount — check
+   the current numbers in your PayPal account before relying on it.
+
+## 3. Ko-fi
+
+1. Create a page at ko-fi.com and pick a username.
+2. Connect Stripe and/or PayPal in Ko-fi settings — payments then go to your
+   own accounts.
+3. Replace `REPLACE_KOFI` in both files.
+
+## 4. Bank transfer (Eurobank) — LIVE
+
+Details in both payment pages (visible text and the button's `data-copy`):
+
+- Holder: `SOHOS KONSTANTINOS`
+- IBAN: `GR9102606080000510201062628` (bank code 026 = Eurobank Ergasias)
+- BIC: `ERBKGRAA`
+
+If the account ever changes, update **both** files — the IBAN appears twice in
+each (visible text and `data-copy`).
+
+## 5. Going live
+
+From this directory: `vercel deploy --prod` (CLI) or push to GitHub if the
+project auto-deploys from the repository.
+
+## Two things worth deciding with care
+
+- **Vercel Hobby plan is for non-commercial use** per its terms. A business
+  payment page sits awkwardly on it; Vercel Pro is $20/month. Your call —
+  nothing breaks today.
+- **Greek invoicing**: online payments still need proper invoices/receipts
+  (myDATA / POS-era rules). That's accountant territory — just make sure it's
+  part of the plan before money flows.
+
+## After going live
+
+- Test each method with a small real payment (e.g. €1 via a card of your own)
+  and confirm it lands. Refund it afterwards if you like.
+- Re-check the privacy promises on the home page still hold: the payment page
+  adds no cookies and no tracking of its own; only the providers' own pages
+  (which you leave this site for) do what they do under their policies.

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  PAYMENT PORTAL — status (see PAYMENT-SETUP.md):
+    LIVE: bank transfer (Eurobank) — real details, no placeholders.
+    HIDDEN until accounts exist (commented out below): Stripe, PayPal, Ko-fi.
+    To re-enable: uncomment those sections and fill the REPLACE_ values.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment — Kalo Concierge</title>
+  <meta name="description" content="Pay Kalo Concierge by bank transfer (Eurobank). This site stores nothing and processes nothing — the transfer happens entirely between banks.">
+  <link rel="canonical" href="https://kaloconcierge.com/payment.html">
+  <link rel="alternate" hreflang="en" href="https://kaloconcierge.com/payment.html">
+  <link rel="alternate" hreflang="el" href="https://kaloconcierge.com/payment-gr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kaloconcierge.com/payment.html">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="langnav" aria-label="Language">
+    <a class="current" href="/payment.html" hreflang="en" lang="en" aria-current="page">English</a>
+    <span aria-hidden="true">&middot;</span>
+    <a href="/payment-gr.html" hreflang="el" lang="el">Ελληνικά</a>
+  </nav>
+
+  <main>
+    <h1>Payment</h1>
+    <p class="tagline">Pay a deposit, a balance, or a service in full &mdash; by
+    bank transfer.</p>
+
+    <section>
+      <h2>How it works</h2>
+      <p>We agree the work and the price in writing first. Then you pay by
+      bank transfer, at whichever bank you use. Usual terms: a 50% deposit to
+      start, the balance on delivery. The amount to enter is the one on our
+      written offer.</p>
+    </section>
+
+    <!-- Card section — hidden until a Stripe account and Payment Link exist.
+    <section>
+      <h2>Card &mdash; Apple Pay &mdash; Google Pay &mdash; Revolut Pay</h2>
+      <p>Checkout is hosted and processed by Stripe. You enter the agreed amount and
+      pay with your card, Apple&nbsp;Pay, Google&nbsp;Pay or Revolut&nbsp;Pay (where
+      available). Your card details go to Stripe only &mdash; never to this site.</p>
+      <a class="paybtn" href="https://buy.stripe.com/REPLACE_STRIPE_PAYMENT_LINK" rel="noopener noreferrer">Pay by card with Stripe</a>
+    </section>
+    -->
+
+    <!-- PayPal section — hidden until a PayPal account exists.
+    <section>
+      <h2>PayPal</h2>
+      <p>If you prefer PayPal, my PayPal.me page opens ready for you to enter the
+      agreed amount.</p>
+      <a class="paybtn secondary" href="https://www.paypal.me/REPLACE_PAYPALME" rel="noopener noreferrer">Pay with PayPal</a>
+    </section>
+    -->
+
+    <section>
+      <h2>Bank transfer (Eurobank)</h2>
+      <div class="bankbox">
+        <dl>
+          <dt>Holder</dt>
+          <dd>SOHOS KONSTANTINOS</dd>
+          <dt>IBAN</dt>
+          <dd><span class="mono">GR9102606080000510201062628</span><button class="copybtn" type="button" data-copy="GR9102606080000510201062628">Copy</button></dd>
+          <dt>BIC / SWIFT</dt>
+          <dd><span class="mono">ERBKGRAA</span></dd>
+          <dt>Bank</dt>
+          <dd>Eurobank (Eurobank Ergasias S.A.)</dd>
+          <dt>Currency</dt>
+          <dd>EUR</dd>
+        </dl>
+      </div>
+      <p class="note">Transfers within the eurozone usually arrive the same business
+      day. Please put the invoice or offer number in the payment reference so I can
+      match it.</p>
+    </section>
+
+    <!-- Ko-fi section — hidden until a Ko-fi page exists.
+    <section>
+      <h2>Ko-fi</h2>
+      <p>Not for paid work &mdash; just a small way to say thanks if something here
+      helped you.</p>
+      <a class="paybtn kofi" href="https://ko-fi.com/REPLACE_KOFI" rel="noopener noreferrer">Buy me a coffee</a>
+    </section>
+    -->
+
+    <section>
+      <h2>Security &amp; privacy, in short</h2>
+      <p>This site stores nothing, sets no cookies, and tracks nobody. A bank
+      transfer goes directly from your bank to mine &mdash; kaloconcierge.com never
+      sees any payment details. If card or PayPal options appear here later, they
+      will be processed entirely on the payment providers' own secure pages, and the
+      provider's privacy policy will apply there. I see only the payment
+      notification &mdash; your name and the amount &mdash; nothing more. The rest
+      of the privacy terms are on the <a href="/">home page</a>.</p>
+    </section>
+
+    <p class="contact">
+      Questions about a payment?
+      <a href="mailto:ksohos@kaloconcierge.com">ksohos@kaloconcierge.com</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/">kaloconcierge.com</a>
+    </p>
+  </main>
+
+  <script>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.copybtn') : null;
+      if (!b) return;
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        var old = b.textContent;
+        b.textContent = 'Copied';
+        setTimeout(function () { b.textContent = old; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

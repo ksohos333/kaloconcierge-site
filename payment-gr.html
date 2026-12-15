@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  ΠΟΡΤΑΛ ΠΛΗΡΩΜΗΣ — κατάσταση (βλ. PAYMENT-SETUP.md):
+    ΕΝΕΡΓΟ: τραπεζικό έμβασμα (Eurobank) — πραγματικά στοιχεία, χωρίς placeholders.
+    ΚΡΥΜΜΕΝΑ μέχρι να υπάρχουν λογαριασμοί (σε σχόλια παρακάτω): Stripe, PayPal, Ko-fi.
+    Για επανενεργοποίηση: ξε-σχολιάστε τα τμήματα και συμπληρώστε τις τιμές REPLACE_.
+-->
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Πληρωμή — Kalo Concierge</title>
+  <meta name="description" content="Πληρώστε στο Kalo Concierge με τραπεζικό έμβασμα (Eurobank). Η σελίδα αυτή δεν αποθηκεύει και δεν επεξεργάζεται τίποτα — η μεταφορά γίνεται εξ ολοκλήρου μεταξύ τραπεζών.">
+  <link rel="canonical" href="https://kaloconcierge.com/payment-gr.html">
+  <link rel="alternate" hreflang="el" href="https://kaloconcierge.com/payment-gr.html">
+  <link rel="alternate" hreflang="en" href="https://kaloconcierge.com/payment.html">
+  <link rel="alternate" hreflang="x-default" href="https://kaloconcierge.com/payment.html">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="langnav" aria-label="Γλώσσα">
+    <a href="/payment.html" hreflang="en" lang="en">English</a>
+    <span aria-hidden="true">&middot;</span>
+    <a class="current" href="/payment-gr.html" hreflang="el" lang="el" aria-current="page">Ελληνικά</a>
+  </nav>
+
+  <main>
+    <h1>Πληρωμή</h1>
+    <p class="tagline">Πληρώστε προκαταβολή, υπόλοιπο ή ολόκληρη την υπηρεσία — με
+    τραπεζικό έμβασμα.</p>
+
+    <section>
+      <h2>Πώς λειτουργεί</h2>
+      <p>Συμφωνούμε πρώτα γραπτώς τη δουλειά και την τιμή. Μετά πληρώνετε με έμβασμα
+      από την τράπεζά σας. Συνήθεις όροι: προκαταβολή 50% για να ξεκινήσουμε και το
+      υπόλοιπο με την παράδοση. Το ποσό που εισάγετε είναι αυτό της γραπτής
+      προσφοράς.</p>
+    </section>
+
+    <!-- Τμήμα κάρτας — κρυμμένο μέχρι να υπάρχουν λογαριασμός και Payment Link στη Stripe.
+    <section>
+      <h2>Κάρτα — Apple Pay — Google Pay — Revolut Pay</h2>
+      <p>Η πληρωμή διεκπεραιώνεται εξ ολοκλήρου σε σελίδα της Stripe. Εισάγετε το
+      συμφωνημένο ποσό και πληρώνετε με κάρτα, Apple&nbsp;Pay, Google&nbsp;Pay ή
+      Revolut&nbsp;Pay (όπου είναι διαθέσιμα). Τα στοιχεία της κάρτας σας πάνε μόνο
+      στη Stripe — ποτέ σε αυτή τη σελίδα.</p>
+      <a class="paybtn" href="https://buy.stripe.com/REPLACE_STRIPE_PAYMENT_LINK" rel="noopener noreferrer">Πληρωμή με κάρτα μέσω Stripe</a>
+    </section>
+    -->
+
+    <!-- Τμήμα PayPal — κρυμμένο μέχρι να υπάρχει λογαριασμός PayPal.
+    <section>
+      <h2>PayPal</h2>
+      <p>Αν προτιμάτε PayPal, η σελίδα μου στο PayPal.me ανοίγει έτοιμη να εισάγετε
+      το συμφωνημένο ποσό.</p>
+      <a class="paybtn secondary" href="https://www.paypal.me/REPLACE_PAYPALME" rel="noopener noreferrer">Πληρωμή με PayPal</a>
+    </section>
+    -->
+
+    <section>
+      <h2>Τραπεζικό έμβασμα (Eurobank)</h2>
+      <div class="bankbox">
+        <dl>
+          <dt>Δικαιούχος</dt>
+          <dd>SOHOS KONSTANTINOS</dd>
+          <dt>IBAN</dt>
+          <dd><span class="mono">GR9102606080000510201062628</span><button class="copybtn" type="button" data-copy="GR9102606080000510201062628">Αντιγραφή</button></dd>
+          <dt>BIC / SWIFT</dt>
+          <dd><span class="mono">ERBKGRAA</span></dd>
+          <dt>Τράπεζα</dt>
+          <dd>Eurobank (Eurobank Ergasias S.A.)</dd>
+          <dt>Νόμισμα</dt>
+          <dd>EUR</dd>
+        </dl>
+      </div>
+      <p class="note">Τα εμβάματα εντός ευρωζώνης συνήθως φτάνουν αυθημερόν. Γράψτε
+      τον αριθμό της προσφοράς ή του τιμολογίου στην αιτιολογία, για να μπορέσω να το
+      αντιστοιχίσω.</p>
+    </section>
+
+    <!-- Τμήμα Ko-fi — κρυμμένο μέχρι να υπάρχει σελίδα στο Ko-fi.
+    <section>
+      <h2>Ko-fi</h2>
+      <p>Όχι για πληρωμένη δουλειά — απλώς ένα μικρό «ευχαριστώ», αν κάτι εδώ σας
+      βοήθησε.</p>
+      <a class="paybtn kofi" href="https://ko-fi.com/REPLACE_KOFI" rel="noopener noreferrer">Προσφέρετε μου έναν καφέ</a>
+    </section>
+    -->
+
+    <section>
+      <h2>Ασφάλεια και ιδιωτικότητα, συνοπτικά</h2>
+      <p>Η σελίδα αυτή δεν αποθηκεύει τίποτα, δεν βάζει cookies και δεν παρακολουθεί
+      κανέναν. Το έμβασμα πηγαίνει απευθείας από την τράπεζά σας στη δική μου — το
+      kaloconcierge.com δεν βλέπει ποτέ στοιχεία πληρωμής. Αν στο μέλλον προστεθούν
+      επιλογές κάρτας ή PayPal, θα διεκπεραιώνονται εξ ολοκλήρου στις δικές τους
+      σελίδες, με πιστοποίηση PCI&nbsp;DSS, και εκεί θα ισχύει η πολιτική απορρήτου
+      του παρόχου. Εγώ βλέπω μόνο τη γνωστοποίηση πληρωμής — το όνομά σας και το
+      ποσό — τίποτα περισσότερο. Οι υπόλοιποι όροι ιδιωτικότητας είναι στην
+      <a href="/index-gr.html">αρχική σελίδα</a>.</p>
+    </section>
+
+    <p class="contact">
+      Ερωτήσεις για κάποια πληρωμή;
+      <a href="mailto:ksohos@kaloconcierge.com">ksohos@kaloconcierge.com</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/index-gr.html">kaloconcierge.com</a>
+    </p>
+  </main>
+
+  <script>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.copybtn') : null;
+      if (!b) return;
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        var old = b.textContent;
+        b.textContent = 'Αντιγράφηκε';
+        setTimeout(function () { b.textContent = old; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
