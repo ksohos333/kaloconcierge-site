@@ -26,23 +26,19 @@
 
   <main>
     <h1>Payment</h1>
-    <p class="tagline">Pay a deposit, a balance, or a service in full &mdash; by
-    bank transfer.</p>
+    <p class="tagline">Pay a deposit, a balance, or a service in full &mdash; the
+    simplest way that suits you.</p>
 
     <section>
       <h2>How it works</h2>
-      <p>We agree the work and the price in writing first. Then you pay by
-      bank transfer, at whichever bank you use. Usual terms: a 50% deposit to
-      start, the balance on delivery. The amount to enter is the one on our
-      written offer.</p>
+      <p>We agree the amount in writing (usually: 50% deposit, balance on
+      delivery) and you pay from here, whichever way suits you.</p>
     </section>
 
     <section id="portal">
       <h2>Pay now &mdash; choose the amount</h2>
-      <p>Pick the amount we agreed. The QR code updates instantly &mdash; scan it
-      with your banking app to open a SEPA transfer with the beneficiary, IBAN
-      and amount already filled in. No app with QR support? The same details are
-      below the code &mdash; copy the IBAN and transfer manually.</p>
+      <p>Scan the QR with your banking app and the transfer opens pre-filled.
+      Your app doesn't read QR codes? The IBAN is right below.</p>
 
       <div class="amtrow" role="group" aria-label="Amount">
         <button type="button" class="amtbtn on" data-amount="75">Deposit &euro;75</button>
@@ -59,13 +55,15 @@
       </div>
     </section>
 
-    <!-- Card section — hidden until a Stripe account and Payment Link exist.
+    <!-- Card section — hidden until a Wise payment request link is pasted (see PAYMENT-SETUP.md).
+         Debit only — no credit cards. To enable: uncomment and replace REPLACE_WISE_PAY_LINK
+         with the Wise payment request URL.
     <section>
-      <h2>Card &mdash; Apple Pay &mdash; Google Pay &mdash; Revolut Pay</h2>
-      <p>Checkout is hosted and processed by Stripe. You enter the agreed amount and
-      pay with your card, Apple&nbsp;Pay, Google&nbsp;Pay or Revolut&nbsp;Pay (where
-      available). Your card details go to Stripe only &mdash; never to this site.</p>
-      <a class="paybtn" href="https://buy.stripe.com/REPLACE_STRIPE_PAYMENT_LINK" rel="noopener noreferrer">Pay by card with Stripe</a>
+      <h2>Pay by debit card</h2>
+      <p>You pay on the provider's secure page &mdash; your card details never
+      touch this site. <strong>Debit cards only &mdash; we do not accept credit
+      cards.</strong></p>
+      <a class="paybtn" href="REPLACE_WISE_PAY_LINK" rel="noopener noreferrer">Pay by debit card</a>
     </section>
     -->
 
@@ -111,12 +109,10 @@
     <section>
       <h2>Security &amp; privacy, in short</h2>
       <p>This site stores nothing, sets no cookies, and tracks nobody. A bank
-      transfer goes directly from your bank to mine &mdash; kaloconcierge.com never
-      sees any payment details. If card or PayPal options appear here later, they
-      will be processed entirely on the payment providers' own secure pages, and the
-      provider's privacy policy will apply there. I see only the payment
-      notification &mdash; your name and the amount &mdash; nothing more. The rest
-      of the privacy terms are on the <a href="/">home page</a>.</p>
+      transfer goes directly from your bank to mine. If you pay by card, the
+      details are entered only on the provider's secure page &mdash; never here.
+      I see only the payment notification. The rest of the privacy terms are on
+      the <a href="/">home page</a>.</p>
     </section>
 
     <p class="contact">

@@ -9,9 +9,11 @@ copy-IBAN button. The QR is generated entirely in the visitor's browser by a
 self-hosted copy of `js/qrcode.js` (qrcode-generator 1.4.4, Kazuhiko Arase, MIT
 license — no CDN, no network calls, no tracking).
 
-The Stripe, PayPal and Ko-fi sections are commented out in both
-`payment.html` and `payment-gr.html` — re-enable them by uncommenting those
-sections and filling the placeholders below.
+The card section is **staged for a Wise payment request link** (debit-only
+policy stated on the page). The PayPal and Ko-fi sections remain commented
+out. To enable the card option: create the payment request in the Wise app
+(Request money → share link), uncomment the card section in both payment
+pages, and replace `REPLACE_WISE_PAY_LINK` with the URL.
 
 `payment.html` and `payment-gr.html` carry placeholders inside the commented
 sections. Check what's left at any time:
@@ -20,15 +22,25 @@ sections. Check what's left at any time:
 grep -n "REPLACE_" *.html
 ```
 
-## Placeholders (only needed when re-enabling card / PayPal / Ko-fi)
+## Placeholders (only needed when enabling that option)
 
 | Placeholder | Replace with |
 |---|---|
+| `REPLACE_WISE_PAY_LINK` | Wise payment request link (the card option) |
 | `REPLACE_STRIPE_PAYMENT_LINK` | Stripe Payment Link URL (`buy.stripe.com/...`) |
 | `REPLACE_PAYPALME` | your PayPal.me username |
 | `REPLACE_KOFI` | your ko-fi.com username |
 
-## 1. Stripe (card, Apple Pay, Google Pay, Revolut Pay)
+## 1. Wise payment request link — the next card option
+
+1. Wise app → **Request money** → create the request (amount can be left open
+   so the payer enters it).
+2. Choose **share link / copy link** and paste it into both payment pages'
+   card sections (uncomment them first).
+3. The payer opens the link and pays by debit card on Wise's secure page —
+   card details never touch this site. **Policy: debit only, no credit.**
+
+## 2. Stripe (alternative, fuller card checkout)
 
 1. Create an account at dashboard.stripe.com (Greece is supported). Activation
    needs ID verification and a payout bank account — check at activation which
@@ -43,7 +55,7 @@ grep -n "REPLACE_" *.html
    you want self-serve sign-up.
 6. Fees: check the current EU pricing at stripe.com/pricing before deciding.
 
-## 2. PayPal
+## 3. PayPal
 
 1. Claim your PayPal.me link at paypal.me (a business account is recommended
    for receiving commercial payments).
@@ -51,14 +63,14 @@ grep -n "REPLACE_" *.html
 3. Fees for commercial payments are a percentage plus a fixed amount — check
    the current numbers in your PayPal account before relying on it.
 
-## 3. Ko-fi
+## 4. Ko-fi
 
 1. Create a page at ko-fi.com and pick a username.
 2. Connect Stripe and/or PayPal in Ko-fi settings — payments then go to your
    own accounts.
 3. Replace `REPLACE_KOFI` in both files.
 
-## 4. Bank transfer (Eurobank) — LIVE
+## 5. Bank transfer (Eurobank) — LIVE
 
 Details in both payment pages (visible text and the button's `data-copy`):
 
@@ -69,7 +81,7 @@ Details in both payment pages (visible text and the button's `data-copy`):
 If the account ever changes, update **both** files — the IBAN appears twice in
 each (visible text and `data-copy`).
 
-## 5. Going live
+## 6. Going live
 
 From this directory: `vercel deploy --prod` (CLI) or push to GitHub if the
 project auto-deploys from the repository.
