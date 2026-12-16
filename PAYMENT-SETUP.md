@@ -9,11 +9,11 @@ copy-IBAN button. The QR is generated entirely in the visitor's browser by a
 self-hosted copy of `js/qrcode.js` (qrcode-generator 1.4.4, Kazuhiko Arase, MIT
 license — no CDN, no network calls, no tracking).
 
-The card section is **staged for a Wise payment request link** (debit-only
-policy stated on the page). The PayPal and Ko-fi sections remain commented
-out. To enable the card option: create the payment request in the Wise app
-(Request money → share link), uncomment the card section in both payment
-pages, and replace `REPLACE_WISE_PAY_LINK` with the URL.
+The card section is **staged for a Stripe Payment Link** (debit-only policy
+stated on the page). The PayPal and Ko-fi sections remain commented out. To
+enable the card option: create a Stripe Payment Link (see section 1),
+uncomment the card section in the payment pages, and replace
+`REPLACE_STRIPE_PAYMENT_LINK` with the URL.
 
 `payment.html` and `payment-gr.html` carry placeholders inside the commented
 sections. Check what's left at any time:
@@ -31,29 +31,30 @@ grep -n "REPLACE_" *.html
 | `REPLACE_PAYPALME` | your PayPal.me username |
 | `REPLACE_KOFI` | your ko-fi.com username |
 
-## 1. Wise payment request link — the next card option
+## 1. Stripe — the card option (staged, needs account + Payment Link)
+
+1. Create an account at dashboard.stripe.com/register (Greece is supported)
+   with **konstantinos.sohos@gmail.com**. Verify the email.
+2. Activate the account: country Greece, individual / sole proprietor if
+   offered, your ΑΦΜ, ID document, and the Eurobank IBAN
+   (`GR9102606080000510201062628`) as the payout account. Activation review
+   is usually fast but can take a day or two.
+3. Dashboard → **Payment Links** → **New**.
+4. Pricing model: **Customers choose what to pay** — one-time payments only
+   (fits the deposit / balance flow).
+5. Copy the `buy.stripe.com/...` URL into the payment pages' card sections
+   (uncomment them first). Policy on the page: debit only, no credit.
+6. Fees: check the current EU pricing at stripe.com/pricing before relying
+   on it.
+
+## 2. Wise payment request link (alternative card option)
 
 1. Wise app → **Request money** → create the request (amount can be left open
    so the payer enters it).
-2. Choose **share link / copy link** and paste it into both payment pages'
-   card sections (uncomment them first).
-3. The payer opens the link and pays by debit card on Wise's secure page —
-   card details never touch this site. **Policy: debit only, no credit.**
-
-## 2. Stripe (alternative, fuller card checkout)
-
-1. Create an account at dashboard.stripe.com (Greece is supported). Activation
-   needs ID verification and a payout bank account — check at activation which
-   account details Stripe accepts.
-2. Dashboard → **Payment Links** → **New**.
-3. Pricing model: **Customers choose what to pay** — verified in Stripe's docs
-   (docs.stripe.com/payment-links/create): supported for one-time payments, not
-   recurring. This fits the deposit / balance model.
-4. Copy the `buy.stripe.com/...` URL into both payment pages.
-5. For the Care plan (€40/month), create a **separate** Payment Link with a
-   fixed recurring price and share it in offers — only add it to this page if
-   you want self-serve sign-up.
-6. Fees: check the current EU pricing at stripe.com/pricing before deciding.
+2. Choose **Share** → the Wisetag general link is permanent and reusable;
+   amount-specific links expire after 30 days.
+3. The payer pays by card on Wise's secure page — details never touch this
+   site. Useful if Stripe activation is delayed.
 
 ## 3. PayPal
 

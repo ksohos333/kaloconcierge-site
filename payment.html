@@ -55,15 +55,16 @@
       </div>
     </section>
 
-    <!-- Card section — hidden until a Wise payment request link is pasted (see PAYMENT-SETUP.md).
-         Debit only — no credit cards. To enable: uncomment and replace REPLACE_WISE_PAY_LINK
-         with the Wise payment request URL.
+    <!-- Card section — hidden until the Stripe Payment Link exists (see PAYMENT-SETUP.md).
+         To enable: uncomment and replace REPLACE_STRIPE_PAYMENT_LINK with the buy.stripe.com URL.
+         Policy: debit cards only — no credit.
     <section>
-      <h2>Pay by debit card</h2>
-      <p>You pay on the provider's secure page &mdash; your card details never
-      touch this site. <strong>Debit cards only &mdash; we do not accept credit
-      cards.</strong></p>
-      <a class="paybtn" href="REPLACE_WISE_PAY_LINK" rel="noopener noreferrer">Pay by debit card</a>
+      <h2>Pay by card</h2>
+      <p>Checkout is hosted by Stripe: card, Apple&nbsp;Pay, Google&nbsp;Pay or
+      Revolut&nbsp;Pay (where available). Your card details go to Stripe only
+      &mdash; never to this site. <strong>Debit cards only &mdash; we do not
+      accept credit cards.</strong></p>
+      <a class="paybtn" href="REPLACE_STRIPE_PAYMENT_LINK" rel="noopener noreferrer">Pay by card with Stripe</a>
     </section>
     -->
 

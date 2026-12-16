@@ -55,15 +55,17 @@
       </div>
     </section>
 
-    <!-- Τμήμα κάρτας — κρυμμένο μέχρι να επικολληθεί σύνδεσμος πληρωμής Wise (βλ. PAYMENT-SETUP.md).
-         Δεχόμαστε μόνο χρεωστικές (debit) κάρτες — όχι πιστωτικές. Πάτημα «ξεκλείδωμα»: βγάλτε το σχόλιο
-         και αντικαταστήστε το REPLACE_WISE_PAY_LINK με το URL του αιτήματος πληρωμής Wise.
+    <!-- Τμήμα κάρτας — κρυμμένο μέχρι να υπάρχει Stripe Payment Link (βλ. PAYMENT-SETUP.md).
+         Για ενεργοποίηση: ξε-σχολιάστε και αντικαταστήστε το REPLACE_STRIPE_PAYMENT_LINK με το URL buy.stripe.com.
+         Πολιτική: μόνο χρεωστικές (debit) κάρτες — όχι πιστωτικές.
     <section>
-      <h2>Πληρωμή με χρεωστική κάρτα</h2>
-      <p>Πληρώνετε σε ασφαλής σελίδα του παρόχου &mdash; οι λεπτομέρειες της κάρτας
-      σας δεν περνούν ποτέ από αυτό το site. <strong>Δεχόμαστε μόνο χρεωστικές
-      (debit) κάρτες &mdash; όχι πιστωτικές.</strong></p>
-      <a class="paybtn" href="REPLACE_WISE_PAY_LINK" rel="noopener noreferrer">Πληρωμή με debit κάρτα</a>
+      <h2>Πληρωμή με κάρτα</h2>
+      <p>Η πληρωμή διεκπεραιώνεται σε σελίδα της Stripe: κάρτα, Apple&nbsp;Pay,
+      Google&nbsp;Pay ή Revolut&nbsp;Pay (όπου είναι διαθέσιμα). Τα στοιχεία της
+      κάρτας σας πάνε μόνο στη Stripe — ποτέ σε αυτή τη σελίδα.
+      <strong>Δεχόμαστε μόνο χρεωστικές (debit) κάρτες &mdash; όχι
+      πιστωτικές.</strong></p>
+      <a class="paybtn" href="REPLACE_STRIPE_PAYMENT_LINK" rel="noopener noreferrer">Πληρωμή με κάρτα μέσω Stripe</a>
     </section>
     -->
 
