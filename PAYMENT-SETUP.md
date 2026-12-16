@@ -81,7 +81,31 @@ Details in both payment pages (visible text and the button's `data-copy`):
 If the account ever changes, update **both** files — the IBAN appears twice in
 each (visible text and `data-copy`).
 
-## 6. Going live
+## 6. Calendly booking link — staged
+
+A "Book a meeting" section is commented out in both homepages
+(`index.html`, `index-gr.html`), waiting for `REPLACE_CALENDLY_LINK`.
+
+1. Sign up at calendly.com/signup with **ksohos@protonmail.com** (email
+   signup, not "Sign up with Google" — that would attach the Gmail identity).
+2. Verify the email (lands in the Proton inbox).
+3. Create one event type: 20 minutes, "Συνάντηση / Meeting", phone or at
+   their shop; set availability; timezone Europe/Athens.
+4. Copy the booking link (`calendly.com/username/event`) and replace
+   `REPLACE_CALENDLY_LINK` in both homepages; uncomment the sections.
+
+**Notifications** (verified from Calendly help, 2026-12-15): they go to the
+login email by default → **ksohos@protonmail.com**, automatically. Sending to
+extra addresses needs the paid Standard plan (Automations → "Email someone
+else"); on the free plan the documented path is a forward filtered on
+`notifications@calendly.com` and `no-reply@calendly.com` → set that up in
+Proton to also reach `konstantinos.sohos@gmail.com`.
+
+Note: the site links out to Calendly rather than embedding their widget
+script, keeping the no-third-party-scripts promise on kaloconcierge.com
+itself.
+
+## 7. Going live
 
 From this directory: `vercel deploy --prod` (CLI) or push to GitHub if the
 project auto-deploys from the repository.
