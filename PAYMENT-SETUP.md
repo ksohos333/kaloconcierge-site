@@ -9,11 +9,9 @@ copy-IBAN button. The QR is generated entirely in the visitor's browser by a
 self-hosted copy of `js/qrcode.js` (qrcode-generator 1.4.4, Kazuhiko Arase, MIT
 license — no CDN, no network calls, no tracking).
 
-The card section is **staged for a Stripe Payment Link** (debit-only policy
-stated on the page). The PayPal and Ko-fi sections remain commented out. To
-enable the card option: create a Stripe Payment Link (see section 1),
-uncomment the card section in the payment pages, and replace
-`REPLACE_STRIPE_PAYMENT_LINK` with the URL.
+The card option is **LIVE** (2026-12-16): a Stripe Payment Link with
+customer-chosen amount, on both payment pages. PayPal and Ko-fi sections
+remain commented out.
 
 `payment.html` and `payment-gr.html` carry placeholders inside the commented
 sections. Check what's left at any time:
@@ -31,7 +29,7 @@ grep -n "REPLACE_" *.html
 | `REPLACE_PAYPALME` | your PayPal.me username |
 | `REPLACE_KOFI` | your ko-fi.com username |
 
-## 1. Stripe — the card option (staged, needs account + Payment Link)
+## 1. Stripe — the card option (LIVE)
 
 1. Create an account at dashboard.stripe.com/register (Greece is supported)
    with **konstantinos.sohos@gmail.com**. Verify the email.
