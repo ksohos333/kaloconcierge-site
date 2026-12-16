@@ -81,18 +81,11 @@ Details in both payment pages (visible text and the button's `data-copy`):
 If the account ever changes, update **both** files — the IBAN appears twice in
 each (visible text and `data-copy`).
 
-## 6. Calendly booking link — staged
+## 6. Calendly booking link — LIVE
 
-A "Book a meeting" section is commented out in both homepages
-(`index.html`, `index-gr.html`), waiting for `REPLACE_CALENDLY_LINK`.
-
-1. Sign up at calendly.com/signup with **ksohos@protonmail.com** (email
-   signup, not "Sign up with Google" — that would attach the Gmail identity).
-2. Verify the email (lands in the Proton inbox).
-3. Create one event type: 20 minutes, "Συνάντηση / Meeting", phone or at
-   their shop; set availability; timezone Europe/Athens.
-4. Copy the booking link (`calendly.com/username/event`) and replace
-   `REPLACE_CALENDLY_LINK` in both homepages; uncomment the sections.
+The "Book a meeting" sections are live on both homepages, pointing at
+**https://calendly.com/ksohos** (account: ksohos@protonmail.com, free plan,
+one event type). Booking notifications go to the Proton inbox automatically.
 
 **Notifications** (verified from Calendly help, 2026-12-15): they go to the
 login email by default → **ksohos@protonmail.com**, automatically. Sending to
